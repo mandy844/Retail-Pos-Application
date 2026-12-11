@@ -1,0 +1,3 @@
+package ke.ac.jkuat.pos.dao;
+import ke.ac.jkuat.pos.model.Product; import java.sql.SQLException; import java.util.*;
+public interface ProductDAO { Product create(Product p)throws SQLException; boolean update(Product p)throws SQLException; boolean delete(int id)throws SQLException; Optional<Product> findById(int id)throws SQLException; List<Product> findAll()throws SQLException; List<Product> search(String q)throws SQLException; }
