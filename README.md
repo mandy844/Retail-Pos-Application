@@ -1,14 +1,38 @@
 # Retail POS Management System
 
-Java Swing desktop POS application using JDBC, PostgreSQL and the DAO design pattern.
+Java Swing desktop Point of Sale application using JDBC, PostgreSQL and the DAO design pattern.
 
-## Project source
-Download `Retail_POS_Application_Source.zip` from the repository to get the complete Maven project, Java source packages, SQL schema and ERD notes.
+## Source code
+The complete Maven source tree is in this repository under:
+- `src/main/java/ke/ac/jkuat/pos/config`
+- `src/main/java/ke/ac/jkuat/pos/model`
+- `src/main/java/ke/ac/jkuat/pos/dao`
+- `src/main/java/ke/ac/jkuat/pos/dao/impl`
+- `src/main/java/ke/ac/jkuat/pos/service`
+- `src/main/java/ke/ac/jkuat/pos/view`
 
 ## Database
-The PostgreSQL setup script is `database/schema.sql` inside the ZIP. Run it using pgAdmin or psql. Configure `POS_DB_URL`, `POS_DB_USER` and `POS_DB_PASSWORD` before running the application.
+The PostgreSQL schema is in `database/schema.sql`. It creates `retail_pos`, five related tables, constraints, indexes and sample category/product data. Run it with psql while connected to the PostgreSQL maintenance database. The ERD relationship notes are in `database/ERD.md`.
+
+## Requirements
+- JDK 17 or newer
+- Apache Maven 3.8+
+- PostgreSQL 14+
+
+## Configure
+The application reads these environment variables:
+- `POS_DB_URL` (default: `jdbc:postgresql://localhost:5432/retail_pos`)
+- `POS_DB_USER` (default: `postgres`)
+- `POS_DB_PASSWORD` (default: `postgres`)
+
+Change the defaults or set environment variables to match your local PostgreSQL setup. Do not commit real credentials.
 
 ## Run
-Requires JDK 17+, Maven and PostgreSQL. From the extracted project folder run `mvn clean package`, then `mvn exec:java -Dexec.mainClass=\"ke.ac.jkuat.pos.Main\"`.
+From the repository root:
+```bash
+mvn clean package
+mvn exec:java -Dexec.mainClass="ke.ac.jkuat.pos.Main"
+```
 
-See the supplied project report for objectives, architecture, database design and testing plan.
+## Report
+See `docs/PROJECT_REPORT.md` for the project report, requirements, architecture, database design, transaction handling and test plan. Replace the student/course placeholders and add screenshots and actual test results before submission.
